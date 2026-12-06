@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Heart Equation</title>
+<meta name="description" content="Three mathematical explorations of mixed signals, situationships and reply times. A reading collection curated by Jash Mehta.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C-8 12 8-3 16 9 24-3 40 12 16 28z' fill='%23d3203a'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Stix;src:url(assets/fonts/stix-two-text-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Stix;font-style:italic;src:url(assets/fonts/stix-two-text-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Stix;font-weight:600;src:url(assets/fonts/stix-two-text-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Pen;font-weight:500;src:url(assets/fonts/shantell-sans-latin-500-normal.woff2) format("woff2");font-display:swap}
+
+:root{--paper:#f7fafd;--grid:#d5e4f2;--grid2:#b4cde6;--ink:#172a6e;--soft:#4a5785;--red:#c81e3a;--mark:#ffe55c;--sheet:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  color:var(--ink);font:400 1.125rem/1.6 Stix,"STIX Two Text",Cambria,serif;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.pen{font-family:Pen,"Shantell Sans",cursive;font-weight:500;color:var(--red);font-size:1rem;line-height:1.4}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%,var(--mark) 92%,transparent 92%);color:inherit}
+
+/* hero */
+header{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding:56px 0 72px;min-height:92vh}
+h1{font-size:clamp(3.4rem,9vw,7.4rem);line-height:.94;font-weight:400;letter-spacing:-.025em}
+.lede{font-size:1.4rem;font-style:italic;margin:28px 0 14px;max-width:30ch}
+.sub{max-width:48ch;color:var(--soft)}
+nav{margin-top:32px;border-top:2px solid var(--ink);max-width:520px}
+nav a{display:flex;justify-content:space-between;gap:16px;padding:9px 4px;border-bottom:1px solid var(--ink);text-decoration:none}
+nav a span:last-child{font-style:italic;color:var(--soft);white-space:nowrap}
+nav a:hover{background:var(--mark)}
+nav a:hover span:last-child{color:var(--ink)}
+.plot{position:relative}
+.plot svg{width:100%;height:auto;overflow:visible}
+#heart{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s .3s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.eq{text-align:center;font-style:italic;font-size:1.05rem;margin-top:12px}
+.plot .pen{display:block;text-align:right;transform:rotate(-3deg);margin-top:8px}
+
+/* papers */
+article{padding:72px 0;border-top:2px solid var(--ink)}
+.head{max-width:820px}
+h2{text-wrap:balance;font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.05;font-weight:400;letter-spacing:-.015em}
+.formal{font-style:italic;color:var(--soft);margin-top:10px}
+.topics{font-size:.98rem;margin-top:6px}
+.body{display:grid;grid-template-columns:300px 1fr;gap:56px;margin-top:40px;align-items:start}
+.sheet{display:block;background:var(--sheet);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transform:rotate(-1.4deg);transition:transform .2s}
+.sheet img{display:block;width:100%;height:auto}
+.sheet:hover,.sheet:focus-visible{transform:rotate(0)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{font:600 1rem/1 Stix,serif;color:var(--ink);background:var(--sheet);border:2px solid var(--ink);padding:12px 16px;text-decoration:none;cursor:pointer}
+.btn.solid,.btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.btn:hover:not(:disabled){background:var(--mark);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.intro{max-width:62ch}
+.quip{margin:18px 0 32px;display:block;transform:rotate(-1deg);max-width:48ch}
+
+/* instruments */
+.lab{background:var(--sheet);border:2px solid var(--ink);padding:24px}
+.lab h3{font-size:1.35rem;font-weight:600;line-height:1.25}
+.lab p.how{color:var(--soft);font-size:1rem;margin:4px 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.big{font-size:clamp(3rem,8vw,4.6rem);line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.meter{height:18px;border:2px solid var(--ink);margin:12px 0}
+.meter i{display:block;height:100%;width:30%;background:var(--red);transition:width .35s}
+.log{min-height:1.6em;font-style:italic;color:var(--soft);font-size:1rem}
+label{display:block;margin-top:14px;font-size:1rem}
+input[type=range]{width:100%;accent-color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+fieldset{border:1px solid var(--ink);padding:14px}
+legend{padding:0 6px;font-weight:600}
+.verdict{margin-top:18px;border-top:1px solid var(--ink);padding-top:14px;min-height:5.2em}
+.verdict strong{display:block;font-size:1.7rem;font-weight:600;line-height:1.2}
+.stats{display:flex;flex-wrap:wrap;gap:32px;margin:18px 0 8px}
+.stats b{display:block;font-size:2.4rem;font-weight:400;line-height:1.1}
+#curve{width:100%;height:auto;display:block;margin-top:8px}
+
+footer{border-top:2px solid var(--ink);padding:64px 0 80px}
+footer h2{text-wrap:balance;font-size:2.4rem}
+footer p{max-width:64ch;margin-top:16px}
+
+@media (max-width:820px){
+  header{grid-template-columns:1fr;min-height:0;padding-top:40px}
+  .body{grid-template-columns:1fr;gap:36px}
+  .cover{max-width:300px}
+}
+@media (max-width:480px){.two{grid-template-columns:1fr}.lab{padding:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#heart{animation:none;stroke-dashoffset:0}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div>
+    <h1>The Heart<br>Equation</h1>
+    <p class="lede">Where mathematics meets matters of the heart.</p>
+    <p class="sub">An unconventional collection of mathematical explorations into modern relationships. From mixed signals to unread messages, <mark>a little formal reasoning for the beautifully irrational.</mark></p>
+    <nav aria-label="The papers">
+      <a href="#signals"><span>Determining whether she likes you</span><span>5 pages</span></a>
+      <a href="#situationship"><span>Resolution of situationships</span><span>7 pages</span></a>
+      <a href="#texting"><span>Approach to texting back</span><span>5 pages</span></a>
+    </nav>
+  </div>
+  <figure class="plot">
+    <svg viewBox="-200 -170 400 360" role="img" aria-label="A heart curve being drawn on graph paper">
+      <path d="M-195 0H195M0-165V185" stroke="#172a6e" stroke-width="1.2" fill="none"/>
+      <path d="M195 0l-9-4v8zM0-165l-4 9h8z" fill="#172a6e"/>
+      <path id="heart" pathLength="1" fill="none" stroke="#c81e3a" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="184" y="18" font-style="italic" fill="#172a6e">x</text><text x="9" y="-153" font-style="italic" fill="#172a6e">y</text>
+    </svg>
+    <figcaption>
+      <p class="eq">x = 16 sin³t<br>y = 13 cos t − 5 cos 2t − 2 cos 3t − cos 4t</p>
+      <span class="pen">the only part of love with a closed form</span>
+    </figcaption>
+  </figure>
+</header>
+
+<main>
+<article id="signals" class="wrap">
+  <div class="head">
+    <h2>Determining whether she likes you</h2>
+    <p class="formal">On the Identifiability of Latent Romantic Interest</p>
+    <p class="topics">Bayesian inference, probability, hypothesis testing.</p>
+  </div>
+  <div class="body">
+    <div class="cover">
+      <a class="sheet" href="papers/determining-whether-she-likes-you.pdf" target="_blank" rel="noopener"><img src="assets/determining-whether-she-likes-you.png" alt="Read the paper: first page of Determining Whether She Likes You"></a>
+      <div class="actions">
+        <a class="btn solid" href="papers/determining-whether-she-likes-you.pdf" target="_blank" rel="noopener">Read PDF</a>
+        <a class="btn" href="papers/determining-whether-she-likes-you.pdf" download>Download PDF</a>
+      </div>
+    </div>
+    <div>
+      <p class="intro">Can romantic interest be mathematically identified? This paper models everyday signals as noisy observations, explores confirmation bias and asks when direct communication is more informative than another round of guessing.</p>
+      <p class="pen quip">When the signals are mixed, let mathematics do the overthinking.</p>
+      <section class="lab" aria-labelledby="l1">
+        <h3 id="l1">Overthinking calculator</h3>
+        <p class="how">Log what happened. The estimate starts at the paper's 30% prior.</p>
+        <div class="row" id="signalsBtns"></div>
+        <p class="big" id="post" aria-live="polite">30%</p>
+        <div class="meter"><i id="bar"></i></div>
+        <p class="log" id="log">No evidence yet.</p>
+        <label for="kappa">Wishful thinking: good signs count <output id="kv">1.0</output>×</label>
+        <input id="kappa" type="range" min="1" max="4" step="0.1" value="1">
+        <p class="pen" id="delulu">honest bookkeeping so far</p>
+        <div class="row" style="margin-top:12px"><button class="btn" id="reset">Clear the evidence</button></div>
+      </section>
+    </div>
+  </div>
+</article>
+
+<article id="situationship" class="wrap">
+  <div class="head">
+    <h2>Resolution of situationships</h2>
+    <p class="formal">On Coordination Failure in Undefined Bilateral Relationships</p>
+    <p class="topics">Game theory, Nash equilibrium, Bayesian persuasion.</p>
+  </div>
+  <div class="body">
+    <div class="cover">
+      <a class="sheet" href="papers/resolution-of-situationships.pdf" target="_blank" rel="noopener"><img src="assets/resolution-of-situationships.png" alt="Read the paper: first page of Resolution of Situationships" loading="lazy"></a>
+      <div class="actions">
+        <a class="btn solid" href="papers/resolution-of-situationships.pdf" target="_blank" rel="noopener">Read PDF</a>
+        <a class="btn" href="papers/resolution-of-situationships.pdf" download>Download PDF</a>
+      </div>
+    </div>
+    <div>
+      <p class="intro">Why can two people who prefer commitment remain stuck in an undefined relationship? A coordination game explores rejection costs, mixed signals, waiting and a mutual-reveal mechanism.</p>
+      <p class="pen quip">2 + 2 = 4, but somehow y'all still can't put two and two together.</p>
+      <section class="lab" aria-labelledby="l2">
+        <h3 id="l2">The two-envelope protocol</h3>
+        <p class="how">Answer in secret, then pass the device. Your choice hides as soon as you seal it. Nothing is saved or sent.</p>
+        <div class="two">
+          <fieldset id="pA"><legend>Person A</legend><div class="row"><button class="btn" data-v="1">Yes</button><button class="btn" data-v="0">No</button></div><p class="log">Want a label?</p></fieldset>
+          <fieldset id="pB"><legend>Person B</legend><div class="row"><button class="btn" data-v="1">Yes</button><button class="btn" data-v="0">No</button></div><p class="log">Want a label?</p></fieldset>
+        </div>
+        <div class="verdict" aria-live="polite" id="verdict">Waiting for two sealed envelopes.</div>
+        <button class="btn" id="again">Start over</button>
+      </section>
+    </div>
+  </div>
+</article>
+
+<article id="texting" class="wrap">
+  <div class="head">
+    <h2>Approach to texting back</h2>
+    <p class="formal">On the Optimal Response Latency of Bilateral Messaging Processes</p>
+    <p class="topics">Markov chains, fixed-point theory, optimization.</p>
+  </div>
+  <div class="body">
+    <div class="cover">
+      <a class="sheet" href="papers/approach-to-texting-back.pdf" target="_blank" rel="noopener"><img src="assets/approach-to-texting-back.png" alt="Read the paper: first page of Approach to Texting Back" loading="lazy"></a>
+      <div class="actions">
+        <a class="btn solid" href="papers/approach-to-texting-back.pdf" target="_blank" rel="noopener">Read PDF</a>
+        <a class="btn" href="papers/approach-to-texting-back.pdf" download>Download PDF</a>
+      </div>
+    </div>
+    <div>
+      <p class="intro">A mathematical exploration of reply timing. Follow a message through delivery, reading and typing, then examine optimal delay, read receipts, reply-time convergence and the decision to double text.</p>
+      <p class="pen quip">Apparently, texting back requires a mathematical model rather than basic communication skills.</p>
+      <section class="lab" aria-labelledby="l3">
+        <h3 id="l3">How long should you "play it cool"?</h3>
+        <p class="how">The paper's Mirror Theorem: d* = m ln(1 + τ/m).</p>
+        <label for="m">They usually reply in <output id="mv"></output></label>
+        <input id="m" type="range" min="1" max="240" value="10">
+        <label for="tau">The chat stays warm for about <output id="tv"></output></label>
+        <input id="tau" type="range" min="5" max="720" value="60">
+        <div class="stats" aria-live="polite">
+          <div>Wait this long<b id="d"></b></div>
+          <div>Where you both end up<b id="fix"></b></div>
+        </div>
+        <svg id="curve" viewBox="0 0 500 150" role="img" aria-label="Payoff against reply delay, with the best delay marked">
+          <path d="M0 140H500" stroke="#172a6e"/><path id="u" fill="none" stroke="#172a6e" stroke-width="2.5"/>
+          <line id="best" x1="100" x2="100" y1="8" y2="140" stroke="#c81e3a" stroke-width="2" stroke-dasharray="5 4"/>
+        </svg>
+        <p class="pen" id="advice"></p>
+      </section>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Love is complicated.<br>Mathematics is supposed to be the easier part.</h2>
+    <p>Curated by Jash Mehta, Nirma University, Ahmedabad.</p>
+    <p>This is a personal reading collection of reconstructed third-party papers, not a claim of original research or an official university publication. Rights in the papers stay with their authors. In these copies, the byline has been replaced with a third-party note.</p>
+    <p>Credit: <cite>Determining Whether She Likes You</cite> has been publicly attributed to <a href="https://www.tiktok.com/@blackboardguy">@blackboardguy</a>.</p>
+    <p>The mathematical models are illustrative, and their numerical assumptions and conclusions have not been independently validated. For entertainment, intellectual curiosity and educational exploration, <mark>not relationship advice.</mark></p>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// hero curve
+let h = '';
+for (let i = 0; i <= 240; i++) {
+  const t = Math.PI + i / 240 * 2 * Math.PI;
+  const x = 16 * Math.sin(t) ** 3;
+  const y = 13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t);
+  h += (i ? 'L' : 'M') + (x*10).toFixed(1) + ' ' + (-y*10).toFixed(1);
+}
+$('heart').setAttribute('d', h);
+
+// paper 1: posterior log-odds with the paper's calibration
+const SIG = [['She made a plan',.10,.01],['Asked a follow-up',.30,.15],['Normal reply',.35,.44],['Just "haha"',.15,.25],['Left on read',.10,.15]];
+let seen = [];
+function bayes() {
+  const k = +$('kappa').value;
+  let s = Math.log(.3/.7);
+  for (const i of seen) { const l = Math.log(SIG[i][1]/SIG[i][2]); s += l > 0 ? k*l : l; }
+  const p = 100 / (1 + Math.exp(-s));
+  const shown = p > 99 ? '>99%' : p < 1 ? '<1%' : Math.round(p) + '%';
+  $('post').textContent = shown;
+  $('bar').style.width = p + '%';
+  $('kv').textContent = k.toFixed(1);
+  $('log').textContent = seen.length
+    ? seen.length + (seen.length > 1 ? ' signals logged. Latest: ' : ' signal logged. Latest: ') + SIG[seen.at(-1)][0]
+    : 'No evidence yet.';
+  $('delulu').textContent = k > 2.28 ? 'past 2.28×: in the long run you will believe it, true or not'
+    : k > 1 ? 'a little generous, aren\'t we?' : 'honest bookkeeping so far';
+}
+SIG.forEach((sig, i) => {
+  const b = document.createElement('button');
+  b.className = 'btn'; b.textContent = sig[0];
+  b.onclick = () => { seen.push(i); bayes(); };
+  $('signalsBtns').append(b);
+});
+$('kappa').oninput = bayes;
+$('reset').onclick = () => { seen = []; bayes(); };
+
+// paper 2: mutual reveal, only the AND is ever shown
+const ans = {};
+for (const id of ['pA','pB']) {
+  $(id).querySelectorAll('button').forEach(b => b.onclick = () => {
+    ans[id] = b.dataset.v === '1';
+    b.blur();
+    $(id).querySelectorAll('button').forEach(x => x.disabled = true);
+    $(id).querySelector('.log').textContent = 'Envelope sealed.';
+    if ('pA' in ans && 'pB' in ans) {
+      $('verdict').innerHTML = ans.pA && ans.pB
+        ? '<strong>Two yeses. Congratulations.</strong>You are officially out of the situationship.'
+        : '<strong>The situationship continues.</strong>The announcement says no more than this, so a "yes" is not exposed by it.';
+    } else $('verdict').textContent = 'One envelope sealed. Pass it over.';
+  });
+}
+$('again').onclick = () => {
+  delete ans.pA; delete ans.pB;
+  for (const id of ['pA','pB']) {
+    $(id).querySelectorAll('button').forEach(x => x.disabled = false);
+    $(id).querySelector('.log').textContent = 'Want a label?';
+  }
+  $('verdict').textContent = 'Waiting for two sealed envelopes.';
+};
+
+// paper 3: optimal delay and fixed point
+const fmt = v => {
+  if (v < 60) return (v < 10 ? v.toFixed(1) : Math.round(v)) + ' min';
+  return +(v/60).toFixed(1) + ' hr';
+};
+function text() {
+  const m = +$('m').value, tau = +$('tau').value;
+  const d = m * Math.log(1 + tau/m);
+  $('mv').textContent = fmt(m); $('tv').textContent = fmt(tau);
+  $('d').textContent = fmt(d); $('fix').textContent = fmt(tau / (Math.E - 1));
+  const U = x => Math.exp(-x/tau) * (1 - Math.exp(-x/m));
+  const end = d * 5, top = U(d);
+  let path = '';
+  for (let i = 0; i <= 200; i++) path += (i ? 'L' : 'M') + i*2.5 + ' ' + (140 - U(end*i/200)/top*125).toFixed(1);
+  $('u').setAttribute('d', path);
+  $('advice').textContent = d > m ? 'the model says: take longer than they do' : 'the model says: reply faster than they do';
+}
+$('m').oninput = $('tau').oninput = text;
+bayes(); text();
+</script>
+</body>
+</html>
