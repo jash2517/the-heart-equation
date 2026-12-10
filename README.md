@@ -37,15 +37,17 @@ Follow a message through delivery, reading and typing, then examine optimal dela
 
 ## Key Features
 
-- **Overthinking calculator:** log signals and watch the probability move, with a wishful-thinking dial.
-- **Two-envelope protocol:** two people answer in secret and only the joint result is announced.
-- **"Play it cool" calculator:** the optimal reply delay for your own numbers.
-- **Read or download** each paper from the page or from this README.
-- A heart that draws itself from its parametric equation.
+- **A heart you can scrub:** it draws itself from its parametric equation, and the `t` slider lets you trace it by hand.
+- **One colour per paper:** each paper is its own chapter, with the Greek letter it is about (θ, ρ, τ) behind it.
+- **PDF page stacks:** hover a cover and the first pages fan out. Click to read, or use the download button.
+- **Overthinking calculator:** log signals and watch the probability move on a live chart, with a wishful-thinking dial.
+- **Two-envelope protocol:** two people seal an answer in secret and only the joint result is announced.
+- **"Play it cool" calculator:** the best reply delay for your own numbers, drawn as a curve.
+- Works on phones, respects reduced-motion settings and keyboard navigation.
 
 ## Tech Stack
 
-HTML, CSS, vanilla JavaScript and inline SVG. No framework and no build step. Fonts (STIX Two Text, Shantell Sans) are bundled with their licences.
+HTML, CSS, vanilla JavaScript and inline SVG. No framework and no build step. Fonts (Bricolage Grotesque, STIX Two Text, Shantell Sans) are bundled with their licences.
 
 ## Getting Started
 
@@ -71,7 +73,7 @@ the-heart-equation/
 │   └── approach-to-texting-back.pdf
 └── assets/
     ├── preview.png
-    ├── *.png          # first-page thumbnails
+    ├── pages/         # first three pages of each paper, used by the cover stacks
     └── fonts/
 ```
 
@@ -94,12 +96,19 @@ The three calculators on the page use the papers' own formulas and illustrative 
 | Two envelopes | Announce only `A_yes AND B_yes` |
 | Reply delay | `d* = m ln(1 + τ/m)`, equilibrium `m* = τ/(e − 1)` |
 
+## Future Improvements
+
+- [ ] Get permission from the authors to host their papers
+- [ ] Check the derivations independently
+- [ ] Add an interactive free-boundary chart for "when to ask"
 
 ## Author & License
 
 Curated by **Jash Mehta**, Nirma University, Ahmedabad.
 
 This is a personal reading collection of reconstructed third-party papers. It is not a claim of original research or an official university publication. In these copies, the byline has been replaced with a third-party note.
+
+Credit: *Determining Whether She Likes You* has been publicly attributed to [@blackboardguy](https://www.tiktok.com/@blackboardguy).
 
 Rights in the papers remain with their authors, and no licence to reuse them is granted here. If you are an author and want a credit corrected or a paper removed, please open an issue.
 
